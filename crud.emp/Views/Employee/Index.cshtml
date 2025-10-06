@@ -1,0 +1,90 @@
+﻿@model IEnumerable<crud.emp.Models.employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="text-center">Employees List</h1>
+@{
+    <p class="text-center text-success bg-light mt-4 p-1">@TempData["data"]</p>
+}
+@{
+    var successMeassge = TempData["SuccessMessage"] as string;
+    var show = TempData["data"] as string;
+}
+@if ( !string.IsNullOrEmpty(successMeassge))
+{
+    <script>
+        alert("@successMeassge")
+        alert("@show")
+    </script>
+}
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center">
+        No Record Found
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-warning text-center">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.age)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.emp_Gender)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Doj)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Designation)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.salry)
+                </th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.age)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.emp_Gender)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Doj)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Designation)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.salry)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Emp_id">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.Emp_id">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Emp_id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
